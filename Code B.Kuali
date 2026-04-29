@@ -1,0 +1,38 @@
+% Given parameters
+m = 5;          % mass in kg
+k = 2000;       % stiffness in N/m
+x0 = 0.02;      % initial displacement in m
+
+% Calculate natural angular frequency
+omega_n = sqrt(k/m);
+
+%% 
+% Time vector
+t = 0:0.01:5;
+
+% Calculate displacement
+x = x0 * cos(omega_n * t);
+
+%% 
+
+% Plot displacement
+figure(1)
+plot(t, x, 'b-', 'LineWidth', 1.5)
+grid on
+xlabel('Time (s)', 'FontSize', 12)
+ylabel('Displacement (m)', 'FontSize', 12)
+title('Displacement vs Time for Undamped Free Vibration', 'FontSize', 14)
+legend('x(t)')
+xlim([0 5])
+%% 
+v = -x0 * omega_n * sin(omega_n *t)
+
+% Plot Velocity
+figure(2)
+plot(t, v, 'r-', 'LineWidth', 1.5)
+grid on
+xlabel('Time (s)', 'FontSize', 12)
+ylabel('Velocity (m/s', 'FontSize', 12)
+title('Velocity VS Time','FontSize',14)
+legend('v(t)')
+xlim([0 5])
